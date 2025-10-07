@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REGISTRATION PAGE</title>
+    <link rel="stylesheet" href="layout.css">
+    <link rel="stylesheet" href="registration-only.css">
+</head>
+
+<body>
+    <header class="header">
+        <nav>
+            <a href="index.html"><img class="logo" src="https://edge.sitecorecloud.io/thetileshop1d3a-thetileshop0508-prod580d-9d68/media/Feature/TTS/Header/TTS_logo-colorblack.svg?h=35&iar=0&w=288" alt="Website Logo"></a>
+            <div class="search">
+                <img src="https://edge.sitecorecloud.io/thetileshop1d3a-thetileshop0508-prod580d-9d68/media/Feature/TTS/Header/Search-Bar/search.svg?iar=0" alt="">
+                <input type="text" placeholder="Search">
+            </div>
+            <div class="nav">
+                <a href="about us.html"><button class="about">About Us</button></a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="register-container">
+        <h1>CREATE YOUR ACCOUNT</h1>
+        <h2>Join us today!</h2>
+        
+        <form action="register.php" method="post">
+            <label for="username">User Name:</label>
+            <input type="text" id="username" name="username" placeholder="Enter user name" required>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" placeholder="Enter your Email" required>
+
+             <label for="Phone Number">Phone Number:</label>
+            <input type="number" id="Phone Number" name="Phone Number" placeholder="Enter your Phone Number" required>
+            
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" placeholder="Enter your Password" required>
+
+            <label for="rpassword">Re-enter Password:</label>
+            <input type="password" id="rpassword" name="rpassword" placeholder="Re-enter your Password" required>
+
+            <button type="submit" class="register-button">Create Account</button>
+        </form>
+        
+        <div class="login-prompt">
+            <a href="login.php">Already Have an Account? Login now</a>
+        </div>
+    </div>
+
+    <footer>
+        <table width="90%">
+            <tr>
+                <td align="left">
+                    <a href="https://www.instagram.com/?hl=en">Instagram</a><br>
+                    <a href="https://www.facebook.com/">Facebook</a><br>
+                    <a href="https://x.com/?lang=en">X</a><br>
+                </td>
+                <td align="right">
+                    <p>Contact Us</p>
+                    <p>Phone: &#128222; +91 99924 77552</p>
+                    <a href="review.html">Reviews of our products</a><br>
+                    <a href="faq.html">FAQ ques</a><br>
+                </td>
+            </tr>
+        </table>
+    </footer>
+   
+     <script>
+  document.querySelector("form").addEventListener("submit", function (e) {
+    const password = document.getElementById("password").value;
+    const rpassword = document.getElementById("rpassword").value;
+    const errorMsg = [];
+
+    if (password.length < 8) errorMsg.push("At least 8 characters.");
+    if (!/[A-Z]/.test(password)) errorMsg.push("One uppercase letter.");
+    if (!/[a-z]/.test(password)) errorMsg.push("One lowercase letter.");
+    if (!/[0-9]/.test(password)) errorMsg.push("One number.");
+    if (!/[!@#$%^&*]/.test(password)) errorMsg.push("One special character (!@#$%^&*).");
+
+    if (errorMsg.length > 0) {
+      e.preventDefault();
+      alert("Password must have:\n" + errorMsg.join("\n"));
+    }
+
+     if (rpassword.length < 8) errorMsg.push("At least 8 characters.");
+    if (!/[A-Z]/.test(rpassword)) errorMsg.push("One uppercase letter.");
+    if (!/[a-z]/.test(rpassword)) errorMsg.push("One lowercase letter.");
+    if (!/[0-9]/.test(rpassword)) errorMsg.push("One number.");
+    if (!/[!@#$%^&*]/.test(rpassword)) errorMsg.push("One special character (!@#$%^&*).");
+
+    if (errorMsg.length > 0) {
+      e.preventDefault();
+      alert("Password must have:\n" + errorMsg.join("\n"));
+    }
+    
+     if (password != rpassword) errorMsg.push("your both Password are not same. please try again!");
+    if (errorMsg.length > 0) {
+      e.preventDefault();
+      alert( errorMsg.join("\n"));
+    }
+   });
+  // Show messages from query params
+  (function(){
+    const params = new URLSearchParams(location.search);
+    const error = params.get('error');
+    const success = params.get('success');
+    if (error) alert(decodeURIComponent(error.replace(/\+/g, ' ')));
+    if (success) alert(decodeURIComponent(success.replace(/\+/g, ' ')));
+  })();
+</script>
+</body>
+
+</html>

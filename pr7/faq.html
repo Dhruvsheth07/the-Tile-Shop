@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Interactive FAQ Page</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <link rel="stylesheet" href="faq.css">
+ <link rel="stylesheet" href="header-footer.css">
+</head>
+<body>
+ <header class="header">
+        <nav>
+           <a href="index.html"><img class="logo" src="https://edge.sitecorecloud.io/thetileshop1d3a-thetileshop0508-prod580d-9d68/media/Feature/TTS/Header/TTS_logo-colorblack.svg?h=35&iar=0&w=288" alt="Website Logo"></a>
+            <div class="search">
+                <img src="https://edge.sitecorecloud.io/thetileshop1d3a-thetileshop0508-prod580d-9d68/media/Feature/TTS/Header/Search-Bar/search.svg?iar=0" alt="">
+                <input type="text" placeholder="Search">
+            </div>
+            <div class="nav">
+                 <a href="login.html"><button class="sign">Sign In</button></a> 
+                <a href="about us.html"><button class="about">About Us</button></a>
+            </div>
+        </nav>
+    </header>
+<main class="faq-container">
+  <h2>Frequently Asked Questions</h2>
+
+  <!-- FAQ Item 1 -->
+  <div class="faqbox">
+    <div class="faq-left">
+      <svg class="faq-question-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-width="2" d="M8 10h.01M12 14h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8s-9-3.582-9-8 4.03-8 9-8 9 3.582 9 8z"/></svg>
+      <span> Do you deliver tiles across the country?</span>
+    </div>
+    <svg class="faq-toggle-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+  </div>
+  <div class="faq-answer">Yes, we offer nationwide delivery through our logistics partners.</div>
+
+  <!-- FAQ Item 2 -->
+  <div class="faqbox">
+    <div class="faq-left">
+      <svg class="faq-question-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-width="2" d="M8 10h.01M12 14h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8s-9-3.582-9-8 4.03-8 9-8 9 3.582 9 8z"/></svg>
+      <span>Can I return unused tiles?</span>
+    </div>
+    <svg class="faq-toggle-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+  </div>
+  <div class="faq-answer">Yes, unused tiles can be returned within 14 days with a receipt.</div>
+
+  <!-- FAQ Item 3 -->
+  <div class="faqbox">
+    <div class="faq-left">
+      <svg class="faq-question-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-width="2" d="M8 10h.01M12 14h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8s-9-3.582-9-8 4.03-8 9-8 9 3.582 9 8z"/></svg>
+      <span> Do you have a physical store I can visit?</span>
+    </div>
+    <svg class="faq-toggle-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+  </div>
+  <div class="faq-answer">Yes, we have multiple showroom locations. Visit our <a href="contactus.html">Contact</a> page for more info.</div>
+
+  <!-- FAQ Item 4 -->
+  <div class="faqbox">
+    <div class="faq-left">
+      <svg class="faq-question-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-width="2" d="M8 10h.01M12 14h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8s-9-3.582-9-8 4.03-8 9-8 9 3.582 9 8z"/></svg>
+      <span>Can I request a tile sample?</span>
+    </div>
+    <svg class="faq-toggle-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+  </div>
+  <div class="faq-answer">Absolutely! Samples are available both online and in-store.</div>
+
+</main>
+
+<script>
+  // JavaScript from faq.js is now embedded here
+  document.addEventListener('DOMContentLoaded', function () {
+    const faqBoxes = document.querySelectorAll('.faqbox');
+
+    faqBoxes.forEach(box => {
+      box.addEventListener('click', () => {
+        // The answer element is the next one in the HTML structure
+        const answer = box.nextElementSibling;
+        const isOpen = box.classList.contains('open');
+
+        // --- Close all other open FAQs ---
+        // This loop ensures only one answer is open at a time.
+        document.querySelectorAll('.faqbox').forEach(otherBox => {
+          if (otherBox !== box) {
+            otherBox.classList.remove('open');
+            otherBox.nextElementSibling.classList.remove('active');
+          }
+        });
+
+        // --- Toggle the clicked FAQ ---
+        // Toggles the highlighting and icon rotation for the question.
+        box.classList.toggle('open', !isOpen);
+        // Toggles the answer's visibility with a sliding animation.
+        answer.classList.toggle('active', !isOpen);
+      });
+    });
+  });
+</script>
+
+</body>
+</html>

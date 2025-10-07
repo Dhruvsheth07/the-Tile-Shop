@@ -1,0 +1,110 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  scroll-behavior: smooth;
+}
+
+:root {
+  --primary: #3E3E3E;
+  --accent: #D3A86B;
+  --light: #F9F7F4;
+  --white: #ffffff;
+  --shadow: rgba(0, 0, 0, 0.1);
+}
+
+body {
+  background-color: var(--light);
+  color: var(--primary);
+  padding-top: 80px;
+}
+
+.header {
+  background-color: var(--white);
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 5%;
+}
+
+.logo {
+  height: 35px;
+  transition: transform 0.3s ease;
+}
+.logo:hover {
+  transform: scale(1.05);
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  background-color: #e8e8e8;
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+.search input {
+  border: none;
+  background: transparent;
+  margin-left: 10px;
+  outline: none;
+}
+
+.cart,.profile, .about {
+  background-color: var(--accent);
+  color: var(--white);
+  border: none;
+  padding: 8px 16px;
+  margin-left: 10px;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  transition: transform 0.3s ease;
+}
+.cart:hover,.profile:hover, .about:hover {
+  background-color: #77593d;
+  transform: scale(1.05);
+}
+
+footer {
+  background-color: var(--white);
+  padding: 2rem 5%;
+  margin-top: 4rem;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.05);
+}
+footer table {
+  width: 100%;
+}
+footer td {
+  vertical-align: top;
+  padding: 0.5rem;
+}
+footer a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+footer a:hover {
+  color: #8b5d2b;
+}
+
+@media (max-width: 768px) {
+  nav {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .search {
+    width: 100%;
+  }
+} 
